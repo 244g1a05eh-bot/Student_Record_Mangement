@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Student Directory | STUDENTLY{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <p class="studently-eyebrow mb-2">STUDENT MANAGEMENT</p>
+        <h1 class="h2 mb-1">Student Directory</h1>
+        <p class="text-muted mb-0">Search, review and manage student records.</p>
+    </div>
+    <a class="btn studently-button" href="{% url 'students:add_student' %}">Add Student</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-12 col-sm-4">
+        {% include "students/partials/metric_card.html" with icon="01" label="Total Students" value=total_students detail="All saved records" %}
+    </div>
+    <div class="col-12 col-sm-4">
+        {% include "students/partials/metric_card.html" with icon="02" label="Complete Results" value=complete_student_count detail="All five subjects entered" %}
+    </div>
+    <div class="col-12 col-sm-4">
+        {% include "students/partials/metric_card.html" with icon="03" label="Departments" value=department_count detail="Represented in records" %}
+    </div>
+</div>
+
+<form class="studently-search row g-2 mb-4" method="get" role="search">
+    <div class="col-sm">
+        <label class="visually-hidden" for="student-search">Search students</label>
+        <input
+            class="form-control"
+            type="search"
+            id="student-search"
+            name="q"
+            value="{{ query }}"
+            placeholder="Search by name or roll number">
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-outline-primary" type="submit">Search</button>
+    </div>
+    {% if query %}
+        <div class="col-auto">
+            <a class="btn btn-outline-secondary" href="{% url 'students:student_list' %}">Clear</a>
+        </div>
+    {% endif %}
+</form>
+
+{% if students %}
+    <section class="studently-panel" aria-label="Student records">
+        <div class="table-responsive">
+            <table class="table studently-table studently-directory-table align-middle mb-0">
+                <thead>
+                <tr>
+                    <th scope="col">Roll Number</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Age</th>
+                    <th scope="col">Gender</th>
+                    <th scope="col">Department</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Phone</th>
+                    <th scope="col">Python</th>
+                    <th scope="col">Java</th>
+                    <th scope="col">DBMS</th>
+                    <th scope="col">Computer Networks</th>
+                    <th scope="col">Operating Systems</th>
+                    <th scope="col">Total / 500</th>
+                    <th scope="col">Percentage</th>
+                    <th scope="col">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for student in students %}
+                    <tr>
+                        <td>{{ student.roll_number }}</td>
+                        <td>{{ student.student_name }}</td>
+                        <td>{{ student.age }}</td>
+                        <td>{{ student.gender }}</td>
+                        <td>{{ student.department }}</td>
+                        <td>{{ student.email }}</td>
+                        <td>{{ student.phone }}</td>
+                        <td>{% if student.python_marks is None %}Not entered{% else %}{{ student.python_marks|floatformat:2 }}{% endif %}</td>
+                        <td>{% if student.java_marks is None %}Not entered{% else %}{{ student.java_marks|floatformat:2 }}{% endif %}</td>
+                        <td>{% if student.dbms_marks is None %}Not entered{% else %}{{ student.dbms_marks|floatformat:2 }}{% endif %}</td>
+                        <td>{% if student.computer_networks_marks is None %}Not entered{% else %}{{ student.computer_networks_marks|floatformat:2 }}{% endif %}</td>
+                        <td>{% if student.operating_systems_marks is None %}Not entered{% else %}{{ student.operating_systems_marks|floatformat:2 }}{% endif %}</td>
+                        <td>{% if student.total_marks is None %}Not entered{% else %}{{ student.total_marks|floatformat:2 }}{% endif %}</td>
+                        <td>
+                            {% if student.percentage is None %}
+                                Not entered
+                            {% else %}
+                                {{ student.percentage|floatformat:2 }}%
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <a
+                                    class="btn btn-sm studently-outline-button"
+                                    href="{% url 'students:student_profile' student.pk %}">View</a>
+                                <a
+                                    class="btn btn-sm studently-outline-button"
+                                    href="{% url 'students:edit_student' student.pk %}">Edit</a>
+                                <form
+                                    method="post"
+                                    action="{% url 'students:delete_student' student.pk %}">
+                                    {% csrf_token %}
+                                    <button class="btn btn-sm studently-delete-button" type="submit">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% else %}
+    <div class="alert alert-info" role="status">
+        {% if query %}
+            No students found matching "{{ query }}".
+        {% else %}
+            No students found. Add a student to get started.
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}

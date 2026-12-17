@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}{{ student.student_name }} | STUDENTLY{% endblock %}
+
+{% block content %}
+<div class="studently-profile">
+    <div class="studently-profile-heading">
+        <div>
+            <p class="studently-eyebrow mb-2">STUDENT PROFILE</p>
+            <h1>{{ student.student_name }}</h1>
+            <p class="studently-profile-roll">{{ student.roll_number }}</p>
+        </div>
+        <div class="studently-profile-actions">
+            <a class="btn studently-outline-button" href="{% url 'students:student_list' %}">Back to Directory</a>
+            <a class="btn studently-button" href="{% url 'students:edit_student' student.pk %}">Edit Student</a>
+            <form method="post" action="{% url 'students:delete_student' student.pk %}">
+                {% csrf_token %}
+                <button class="btn studently-delete-button" type="submit">Delete</button>
+            </form>
+        </div>
+    </div>
+
+    {% if student.legacy_marks is not None %}
+        <div class="studently-legacy-note" role="note">
+            <strong>Previous mark retained:</strong>
+            {{ student.legacy_marks|floatformat:2 }} / 100.
+            This value was recorded before subject-wise marks and is not included in the current total.
+        </div>
+    {% endif %}
+
+    <section class="studently-panel mb-4" aria-labelledby="student-details-heading">
+        <div class="studently-panel-heading">
+            <div>
+                <h2 id="student-details-heading">Student Details</h2>
+                <p>Personal and department information</p>
+            </div>
+        </div>
+        <dl class="studently-details-grid mb-0">
+            <div><dt>Age</dt><dd>{{ student.age }}</dd></div>
+            <div><dt>Gender</dt><dd>{{ student.gender }}</dd></div>
+            <div><dt>Department</dt><dd>{{ student.department }}</dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:{{ student.email }}">{{ student.email }}</a></dd></div>
+            <div><dt>Phone</dt><dd><a href="tel:{{ student.phone }}">{{ student.phone }}</a></dd></div>
+        </dl>
+    </section>
+
+    <section class="studently-panel" aria-labelledby="academic-performance-heading">
+        <div class="studently-panel-heading">
+            <div>
+                <h2 id="academic-performance-heading">Academic Performance</h2>
+                <p>Marks are recorded out of 100 for each subject.</p>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-12 col-sm-6 col-lg">
+                <article class="studently-subject-card">
+                    <h3>Python</h3>
+                    <p>{% if student.python_marks is None %}Not entered{% else %}{{ student.python_marks|floatformat:2 }} / 100{% endif %}</p>
+                </article>
+            </div>
+            <div class="col-12 col-sm-6 col-lg">
+                <article class="studently-subject-card">
+                    <h3>Java</h3>
+                    <p>{% if student.java_marks is None %}Not entered{% else %}{{ student.java_marks|floatformat:2 }} / 100{% endif %}</p>
+                </article>
+            </div>
+            <div class="col-12 col-sm-6 col-lg">
+                <article class="studently-subject-card">
+                    <h3>DBMS</h3>
+                    <p>{% if student.dbms_marks is None %}Not entered{% else %}{{ student.dbms_marks|floatformat:2 }} / 100{% endif %}</p>
+                </article>
+            </div>
+            <div class="col-12 col-sm-6 col-lg">
+                <article class="studently-subject-card">
+                    <h3>Computer Networks</h3>
+                    <p>{% if student.computer_networks_marks is None %}Not entered{% else %}{{ student.computer_networks_marks|floatformat:2 }} / 100{% endif %}</p>
+                </article>
+            </div>
+            <div class="col-12 col-sm-6 col-lg">
+                <article class="studently-subject-card">
+                    <h3>Operating Systems</h3>
+                    <p>{% if student.operating_systems_marks is None %}Not entered{% else %}{{ student.operating_systems_marks|floatformat:2 }} / 100{% endif %}</p>
+                </article>
+            </div>
+        </div>
+
+        <div class="studently-result-summary">
+            <div>
+                <span>Total Marks</span>
+                <strong>{% if student.total_marks is None %}Not entered{% else %}{{ student.total_marks|floatformat:2 }} / 500{% endif %}</strong>
+            </div>
+            <div>
+                <span>Percentage</span>
+                <strong>{% if student.percentage is None %}Not entered{% else %}{{ student.percentage|floatformat:2 }}%{% endif %}</strong>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

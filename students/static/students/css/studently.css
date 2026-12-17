@@ -1,0 +1,781 @@
+:root {
+    --studently-red: #c91624;
+    --studently-red-dark: #a90f1c;
+    --studently-black: #171717;
+    --studently-gray: #626262;
+    --studently-border: #e7e7e7;
+    --studently-surface: #fff;
+}
+
+body.studently-site {
+    background: var(--studently-surface);
+    color: var(--studently-black);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.studently-navbar {
+    background: #fff;
+    border-bottom: 1px solid var(--studently-border);
+    box-shadow: 0 0.25rem 1rem rgb(20 20 20 / 4%);
+    padding-block: 0.75rem;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.studently-brand {
+    align-items: center;
+    color: var(--studently-black);
+    display: inline-flex;
+    gap: 0.65rem;
+    margin-right: 1rem;
+    white-space: normal;
+}
+
+.studently-brand:hover,
+.studently-brand:focus {
+    color: var(--studently-black);
+}
+
+.studently-brand-mark {
+    color: var(--studently-red);
+    display: inline-flex;
+    flex: 0 0 2.5rem;
+}
+
+.studently-brand-mark svg {
+    height: auto;
+    width: 2.5rem;
+}
+
+.studently-brand-copy {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+}
+
+.studently-brand-copy strong {
+    font-size: 1.2rem;
+    letter-spacing: 0.025em;
+}
+
+.studently-brand-copy small {
+    color: var(--studently-gray);
+    font-size: 0.65rem;
+    margin-top: 0.25rem;
+}
+
+.studently-nav-link {
+    color: var(--studently-black);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.studently-nav-link:hover,
+.studently-nav-link:focus {
+    color: var(--studently-red);
+}
+
+.studently-button {
+    align-items: center;
+    background: var(--studently-red);
+    border: 1px solid var(--studently-red);
+    border-radius: 999px;
+    color: #fff;
+    display: inline-flex;
+    font-weight: 700;
+    gap: 0.6rem;
+    justify-content: center;
+    padding: 0.7rem 1.25rem;
+    transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.studently-button:hover,
+.studently-button:focus {
+    background: var(--studently-red-dark);
+    border-color: var(--studently-red-dark);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.studently-button--small {
+    padding: 0.55rem 1rem;
+}
+
+.studently-menu-icon,
+.studently-menu-icon::before,
+.studently-menu-icon::after {
+    background: var(--studently-black);
+    border-radius: 2px;
+    display: block;
+    height: 2px;
+    position: relative;
+    width: 1.25rem;
+}
+
+.studently-menu-icon::before,
+.studently-menu-icon::after {
+    content: "";
+    position: absolute;
+}
+
+.studently-menu-icon::before {
+    top: -6px;
+}
+
+.studently-menu-icon::after {
+    top: 6px;
+}
+
+.studently-navbar .navbar-toggler {
+    border-color: var(--studently-border);
+    padding: 0.55rem;
+}
+
+.studently-navbar .navbar-toggler:focus {
+    box-shadow: 0 0 0 0.2rem rgb(201 22 36 / 18%);
+}
+
+.studently-main {
+    width: 100%;
+}
+
+.studently-hero {
+    align-items: center;
+    display: grid;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    margin-inline: auto;
+    max-width: 1200px;
+    min-height: min(660px, calc(100vh - 100px));
+    padding-block: clamp(2rem, 5vw, 4.5rem);
+}
+
+.studently-hero-copy {
+    position: relative;
+    z-index: 1;
+}
+
+.studently-hero-copy .studently-eyebrow {
+    margin-bottom: 1rem;
+}
+
+.studently-hero h1 {
+    font-size: clamp(2.7rem, 5vw, 4.4rem);
+    font-weight: 900;
+    letter-spacing: -0.075em;
+    line-height: 0.98;
+    margin: 0 0 1.25rem;
+    max-width: 10ch;
+}
+
+.studently-hero h1 span {
+    color: var(--studently-red);
+    display: block;
+}
+
+.studently-hero-description {
+    color: var(--studently-gray);
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    line-height: 1.7;
+    margin: 0;
+    max-width: 34rem;
+}
+
+.studently-hero-features {
+    display: grid;
+    gap: 0.8rem;
+    list-style: none;
+    margin: 1.5rem 0 1.75rem;
+    padding: 0;
+}
+
+.studently-hero-features li {
+    align-items: center;
+    display: flex;
+    font-size: 0.95rem;
+    font-weight: 700;
+    gap: 0.7rem;
+}
+
+.studently-hero-features li span {
+    align-items: center;
+    background: var(--studently-red);
+    border-radius: 50%;
+    color: #fff;
+    display: inline-flex;
+    flex: 0 0 1.35rem;
+    font-size: 0.8rem;
+    height: 1.35rem;
+    justify-content: center;
+    width: 1.35rem;
+}
+
+.studently-hero-actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+}
+
+.studently-hero-actions .studently-button {
+    min-height: 3rem;
+}
+
+.studently-secondary-link {
+    color: var(--studently-black);
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration-color: var(--studently-red);
+    text-underline-offset: 0.25em;
+}
+
+.studently-secondary-link:hover,
+.studently-secondary-link:focus {
+    color: var(--studently-red);
+}
+
+.studently-hero-visual {
+    isolation: isolate;
+    justify-self: end;
+    max-width: 30rem;
+    position: relative;
+    width: 100%;
+}
+
+.studently-hero-visual::before,
+.studently-hero-visual::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+}
+
+.studently-hero-visual::before {
+    background: var(--studently-red);
+    clip-path: polygon(70% 0, 100% 0, 100% 100%, 28% 100%, 50% 56%);
+    inset: -1.5rem -1rem -1.5rem 12%;
+}
+
+.studently-hero-visual::after {
+    background: var(--studently-black);
+    clip-path: polygon(82% 0, 100% 0, 100% 100%, 72% 100%, 88% 49%);
+    inset: -0.4rem -0.8rem -0.4rem 50%;
+}
+
+.studently-hero-image-frame {
+    background: #fff;
+    border: 0.65rem solid #fff;
+    border-radius: 1.5rem 0.35rem 1.5rem 0.35rem;
+    box-shadow: 0 1.5rem 3.5rem rgb(20 20 20 / 18%);
+    overflow: hidden;
+    transform: rotate(1deg);
+}
+
+.studently-hero-image {
+    aspect-ratio: 1.2 / 1;
+    display: block;
+    height: auto;
+    object-fit: cover;
+    object-position: center;
+    width: 100%;
+}
+
+.studently-dashboard-section {
+    margin: 2rem auto 1rem;
+    max-width: 1150px;
+}
+
+.studently-section-heading {
+    margin-bottom: 1.5rem;
+}
+
+.studently-section-heading h2 {
+    font-size: clamp(1.7rem, 3vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    margin-bottom: 0.35rem;
+}
+
+.studently-section-heading > p:last-child {
+    color: var(--studently-gray);
+    margin-bottom: 0;
+}
+
+.studently-eyebrow {
+    color: var(--studently-red);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    margin-bottom: 0.55rem;
+}
+
+.studently-metric-card,
+.studently-panel {
+    background: #fff;
+    border: 1px solid var(--studently-border);
+    border-radius: 0.9rem;
+    box-shadow: 0 0.5rem 1.5rem rgb(20 20 20 / 5%);
+}
+
+.studently-metric-card {
+    border-top: 3px solid var(--studently-red);
+    height: 100%;
+    min-height: 10.5rem;
+    padding: 1.15rem 1.25rem;
+}
+
+.studently-metric-card__top {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.studently-metric-card__icon {
+    align-items: center;
+    background: #fff0f1;
+    border-radius: 50%;
+    color: var(--studently-red);
+    display: inline-flex;
+    font-size: 0.72rem;
+    font-weight: 800;
+    height: 2rem;
+    justify-content: center;
+    width: 2rem;
+}
+
+.studently-metric-card__label {
+    color: var(--studently-gray);
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+}
+
+.studently-metric-card__value {
+    color: var(--studently-black);
+    font-size: clamp(1.25rem, 2vw, 1.8rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    margin-bottom: 0.35rem;
+    overflow-wrap: anywhere;
+}
+
+.studently-metric-card__detail {
+    color: var(--studently-gray);
+    font-size: 0.78rem;
+    margin: 0;
+}
+
+.studently-panel {
+    padding: 1.25rem;
+}
+
+.studently-panel-heading {
+    align-items: flex-start;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    margin-bottom: 1.1rem;
+}
+
+.studently-panel-heading h3 {
+    color: var(--studently-black);
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-bottom: 0.25rem;
+}
+
+.studently-panel-heading p {
+    color: var(--studently-gray);
+    font-size: 0.82rem;
+    margin: 0;
+}
+
+.studently-chart {
+    min-height: 17rem;
+    position: relative;
+}
+
+.studently-chart--doughnut {
+    min-height: 17rem;
+}
+
+.studently-empty-state {
+    align-items: center;
+    background: #fafafa;
+    border: 1px dashed var(--studently-border);
+    border-radius: 0.65rem;
+    color: var(--studently-gray);
+    display: flex;
+    justify-content: center;
+    min-height: 10rem;
+    padding: 1rem;
+    text-align: center;
+}
+
+.studently-text-link {
+    color: var(--studently-red);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.studently-text-link:hover,
+.studently-text-link:focus {
+    color: var(--studently-red-dark);
+    text-decoration: underline;
+}
+
+.studently-table {
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--studently-border);
+}
+
+.studently-table thead th {
+    color: var(--studently-gray);
+    font-size: 0.73rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.studently-table-primary,
+.studently-table-secondary {
+    display: block;
+}
+
+.studently-table-primary {
+    color: var(--studently-black);
+    font-weight: 700;
+}
+
+.studently-table-secondary {
+    color: var(--studently-gray);
+    font-size: 0.78rem;
+    margin-top: 0.15rem;
+}
+
+.studently-empty-row {
+    color: var(--studently-gray);
+    padding-block: 1.75rem !important;
+    text-align: center;
+}
+
+.studently-percentage {
+    color: var(--studently-red);
+    font-weight: 800;
+}
+
+.studently-directory-table {
+    min-width: 1150px;
+}
+
+.studently-directory-table .studently-table-primary {
+    min-width: 7rem;
+}
+
+.studently-outline-button {
+    background: #fff;
+    border: 1px solid var(--studently-black);
+    border-radius: 999px;
+    color: var(--studently-black);
+    font-weight: 700;
+}
+
+.studently-outline-button:hover,
+.studently-outline-button:focus {
+    background: var(--studently-black);
+    color: #fff;
+}
+
+.studently-delete-button {
+    background: #fff;
+    border: 1px solid var(--studently-red);
+    border-radius: 999px;
+    color: var(--studently-red);
+    font-weight: 700;
+}
+
+.studently-delete-button:hover,
+.studently-delete-button:focus {
+    background: var(--studently-red);
+    color: #fff;
+}
+
+.studently-search .form-control {
+    border-color: var(--studently-border);
+    border-radius: 0.65rem;
+    min-height: 2.8rem;
+}
+
+.studently-search .form-control:focus {
+    border-color: var(--studently-red);
+    box-shadow: 0 0 0 0.2rem rgb(201 22 36 / 12%);
+}
+
+.studently-form-card {
+    background: #fff;
+    border: 1px solid var(--studently-border);
+    border-radius: 1rem;
+    box-shadow: 0 0.75rem 2rem rgb(20 20 20 / 6%);
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.studently-form-heading {
+    border-bottom: 1px solid var(--studently-border);
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.2rem;
+}
+
+.studently-form-heading h1,
+.studently-profile-heading h1 {
+    font-size: clamp(1.7rem, 3vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    margin-bottom: 0.35rem;
+}
+
+.studently-form-heading > p:last-child,
+.studently-profile-roll {
+    color: var(--studently-gray);
+    margin-bottom: 0;
+}
+
+.studently-form-section + .studently-form-section {
+    border-top: 1px solid var(--studently-border);
+    margin-top: 1.6rem;
+    padding-top: 1.5rem;
+}
+
+.studently-form-section h2 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.studently-form-help {
+    color: var(--studently-gray);
+    font-size: 0.85rem;
+    margin-top: -0.65rem;
+}
+
+.studently-form-field label {
+    color: var(--studently-black);
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 0.45rem;
+}
+
+.studently-form-field .form-control,
+.studently-form-field .form-select {
+    border-color: var(--studently-border);
+    border-radius: 0.6rem;
+    min-height: 2.8rem;
+}
+
+.studently-form-field .form-control:focus,
+.studently-form-field .form-select:focus {
+    border-color: var(--studently-red);
+    box-shadow: 0 0 0 0.2rem rgb(201 22 36 / 12%);
+}
+
+.studently-form-actions,
+.studently-profile-actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.studently-form-actions {
+    border-top: 1px solid var(--studently-border);
+    margin-top: 1.6rem;
+    padding-top: 1.25rem;
+}
+
+.studently-profile {
+    margin-inline: auto;
+    max-width: 1150px;
+}
+
+.studently-profile-heading {
+    align-items: flex-end;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.studently-profile-actions form {
+    margin: 0;
+}
+
+.studently-profile .studently-panel-heading h2 {
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+.studently-legacy-note {
+    background: #fff6f6;
+    border: 1px solid #f1c6ca;
+    border-radius: 0.75rem;
+    color: var(--studently-black);
+    margin-bottom: 1rem;
+    padding: 1rem 1.15rem;
+}
+
+.studently-details-grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.studently-details-grid dt {
+    color: var(--studently-gray);
+    font-size: 0.77rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.3rem;
+    text-transform: uppercase;
+}
+
+.studently-details-grid dd {
+    color: var(--studently-black);
+    font-weight: 600;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.studently-details-grid a {
+    color: inherit;
+    text-decoration-color: var(--studently-red);
+    text-underline-offset: 0.2em;
+}
+
+.studently-subject-card {
+    background: #fff;
+    border: 1px solid var(--studently-border);
+    border-radius: 0.7rem;
+    height: 100%;
+    padding: 1rem;
+}
+
+.studently-subject-card h3 {
+    color: var(--studently-gray);
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 0.55rem;
+}
+
+.studently-subject-card p {
+    color: var(--studently-black);
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+.studently-result-summary {
+    border-top: 1px solid var(--studently-border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 3rem;
+    padding-top: 1rem;
+}
+
+.studently-result-summary > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.studently-result-summary span {
+    color: var(--studently-gray);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.studently-result-summary strong {
+    color: var(--studently-red);
+    font-size: 1.35rem;
+}
+
+.studently-footer {
+    border-top: 1px solid var(--studently-border);
+    color: var(--studently-black);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.studently-footer-subtitle {
+    color: var(--studently-gray);
+    font-size: 0.85rem;
+    font-weight: 400;
+}
+
+@media (max-width: 991.98px) {
+    .studently-navbar .navbar-collapse {
+        padding-top: 0.75rem;
+    }
+
+    .studently-navbar .studently-button--small {
+        margin-top: 0.35rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .studently-hero {
+        gap: 2.5rem;
+        grid-template-columns: minmax(0, 1fr);
+        min-height: auto;
+        padding-block: 2.5rem 3rem;
+    }
+
+    .studently-hero h1 {
+        max-width: 12ch;
+    }
+
+    .studently-hero-visual {
+        margin-inline: auto;
+        max-width: 27rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .studently-brand-copy small {
+        max-width: 10.5rem;
+    }
+
+    .studently-hero {
+        gap: 2rem;
+        padding-block: 1.5rem 2.25rem;
+    }
+
+    .studently-hero h1 {
+        font-size: clamp(2.55rem, 12vw, 3.5rem);
+    }
+
+    .studently-hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .studently-hero-actions .studently-button {
+        width: 100%;
+    }
+
+    .studently-panel {
+        padding: 1rem;
+    }
+
+    .studently-panel-heading {
+        flex-direction: column;
+    }
+
+    .studently-profile-heading {
+        align-items: flex-start;
+    }
+}

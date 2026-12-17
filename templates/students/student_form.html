@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title|default:"Add Student" }} | STUDENTLY{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10 col-xl-9">
+        <section class="studently-form-card">
+            <header class="studently-form-heading">
+                <p class="studently-eyebrow mb-2">STUDENT MANAGEMENT</p>
+                <h1>{{ page_title|default:"Add Student" }}</h1>
+                <p>Enter student details and subject marks below.</p>
+            </header>
+
+            <form method="post">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger" role="alert">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <section class="studently-form-section" aria-labelledby="student-details-heading">
+                    <h2 id="student-details-heading">Student Details</h2>
+                    <div class="row g-3">
+                        {% for field in form %}
+                            {% if field.name == 'python_marks' %}
+                    </div>
+                </section>
+
+                <section class="studently-form-section" aria-labelledby="subject-marks-heading">
+                    <h2 id="subject-marks-heading">Academic Performance</h2>
+                    <p class="studently-form-help">Enter a mark from 0 to 100 for each subject.</p>
+                    <div class="row g-3">
+                            {% endif %}
+                            <div class="col-12 col-md-6">
+                                <div class="studently-form-field">
+                                    {{ field.label_tag }}
+                                    {{ field }}
+                                    {% if field.help_text %}
+                                        <div class="form-text">{{ field.help_text }}</div>
+                                    {% endif %}
+                                    {% for error in field.errors %}
+                                        <div class="invalid-feedback d-block">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </section>
+
+                <div class="studently-form-actions">
+                    <button class="btn studently-button" type="submit">
+                        {% if student %}Save Changes{% else %}Add Student{% endif %}
+                    </button>
+                    <a class="btn studently-outline-button" href="{% url 'students:student_list' %}">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}STUDENTLY Dashboard | Student Record Management{% endblock %}
+
+{% block content %}
+<section class="studently-hero" aria-labelledby="studently-hero-heading">
+    <div class="studently-hero-copy">
+        <p class="studently-eyebrow">ONE PLATFORM. COMPLETE STUDENT RECORDS.</p>
+        <h1 id="studently-hero-heading">
+            Manage students.
+            <span>Not just records.</span>
+        </h1>
+        <p class="studently-hero-description">
+            Keep student details, subject marks, and academic progress clear and
+            easy to manage from one place.
+        </p>
+        <ul class="studently-hero-features">
+            <li><span aria-hidden="true">✓</span> Add and manage student records</li>
+            <li><span aria-hidden="true">✓</span> Track subject-wise marks</li>
+            <li><span aria-hidden="true">✓</span> Review real-time performance insights</li>
+        </ul>
+        <div class="studently-hero-actions">
+            <a class="btn studently-button" href="{% url 'students:student_list' %}">
+                Explore Students <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="studently-secondary-link" href="{% url 'students:add_student' %}">
+                Add a Student
+            </a>
+        </div>
+    </div>
+    <div class="studently-hero-visual">
+        <div class="studently-hero-image-frame">
+            <img
+                class="studently-hero-image"
+                src="{% static 'students/images/student-hero-crop.png' %}"
+                width="188"
+                height="148"
+                alt="Student with a backpack on his college campus">
+        </div>
+    </div>
+</section>
+
+<section class="studently-dashboard-section" aria-labelledby="student-overview-heading">
+    <div class="studently-section-heading">
+        <p class="studently-eyebrow">LIVE DATABASE INSIGHTS</p>
+        <h2 id="student-overview-heading">Student Overview</h2>
+        <p>Academic summaries are calculated from saved student records.</p>
+    </div>
+
+    <div class="row g-3 g-xl-4 mb-4">
+        <div class="col-12 col-sm-6 col-xl-3">
+            {% include "students/partials/metric_card.html" with icon="01" label="Total Students" value=total_students detail="Across all departments" %}
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            {% include "students/partials/metric_card.html" with icon="02" label="Average Percentage" value=average_percentage_display detail="Based on completed subject records" %}
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            {% if top_performer %}
+                {% include "students/partials/metric_card.html" with icon="03" label="Top Performer" value=top_performer.student_name detail=top_performer_detail %}
+            {% else %}
+                {% include "students/partials/metric_card.html" with icon="03" label="Top Performer" value="Not available" detail="No completed subject records" %}
+            {% endif %}
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            {% include "students/partials/metric_card.html" with icon="04" label="Departments" value=department_count detail="Represented in student records" %}
+        </div>
+    </div>
+
+    <div class="row g-3 g-xl-4 mb-4">
+        <div class="col-12 col-xl-7">
+            <section class="studently-panel h-100" aria-labelledby="subject-chart-heading">
+                <div class="studently-panel-heading">
+                    <div>
+                        <h3 id="subject-chart-heading">Performance Overview</h3>
+                        <p>Average marks by subject, out of 100</p>
+                    </div>
+                </div>
+                {% if has_subject_data %}
+                    <div class="studently-chart studently-chart--bar">
+                        <canvas id="subjectAverageChart" role="img" aria-label="Average marks by subject"></canvas>
+                    </div>
+                {% else %}
+                    <p class="studently-empty-state">Subject averages will appear when marks are entered.</p>
+                {% endif %}
+            </section>
+        </div>
+        <div class="col-12 col-xl-5">
+            <section class="studently-panel h-100" aria-labelledby="department-chart-heading">
+                <div class="studently-panel-heading">
+                    <div>
+                        <h3 id="department-chart-heading">Department Statistics</h3>
+                        <p>Students grouped by department</p>
+                    </div>
+                </div>
+                {% if department_chart_data %}
+                    <div class="studently-chart studently-chart--doughnut">
+                        <canvas id="departmentChart" role="img" aria-label="Student counts by department"></canvas>
+                    </div>
+                {% else %}
+                    <p class="studently-empty-state">Department statistics will appear when students are added.</p>
+                {% endif %}
+            </section>
+        </div>
+    </div>
+
+    <section class="studently-panel" aria-labelledby="recent-students-heading">
+        <div class="studently-panel-heading">
+            <div>
+                <h3 id="recent-students-heading">Recent Students</h3>
+                <p>The latest student records saved in your database</p>
+            </div>
+            <a class="studently-text-link" href="{% url 'students:student_list' %}">View Student Directory</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table studently-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col">Student</th>
+                        <th scope="col">Department</th>
+                        <th scope="col">Total Marks</th>
+                        <th scope="col">Percentage</th>
+                        <th scope="col">Profile</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in recent_students %}
+                        <tr>
+                            <td>
+                                <span class="studently-table-primary">{{ student.student_name }}</span>
+                                <span class="studently-table-secondary">{{ student.roll_number }}</span>
+                            </td>
+                            <td>{{ student.department|default:"Unspecified" }}</td>
+                            <td>
+                                {% if student.total_marks is not None %}
+                                    {{ student.total_marks|floatformat:2 }} / 500
+                                {% else %}
+                                    <span class="studently-table-secondary">Not entered</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if student.percentage is not None %}
+                                    <span class="studently-percentage">{{ student.percentage|floatformat:2 }}%</span>
+                                {% else %}
+                                    <span class="studently-table-secondary">Not entered</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a class="studently-text-link" href="{% url 'students:student_profile' student.pk %}">View</a>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td class="studently-empty-row" colspan="5">
+                                No students have been added yet.
+                                <a class="studently-text-link" href="{% url 'students:add_student' %}">Add the first student</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</section>
+
+{{ subject_chart_data|json_script:"subject-chart-data" }}
+{{ department_chart_data|json_script:"department-chart-data" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+<script src="{% static 'students/js/dashboard.js' %}" defer></script>
+{% endblock %}
